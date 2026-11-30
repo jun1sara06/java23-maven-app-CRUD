@@ -32,12 +32,17 @@ class UsuarioServiceTest {
     @InjectMocks
     private UsuarioService usuarioService;
 
-    @Test
-    @DisplayName("Debe lanzar NullPointerException si el DAO es nulo")
-    void constructorConDaoNulo() {
-        assertThatThrownBy(() -> new UsuarioService(null))
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("DAO");
+    @Nested
+    @DisplayName("constructor")
+    class ConstructorTests {
+
+        @Test
+        @DisplayName("Debe lanzar NullPointerException si el DAO es nulo")
+        void constructorConDaoNulo() {
+            assertThatThrownBy(() -> new UsuarioService(null))
+                    .isInstanceOf(NullPointerException.class)
+                    .hasMessageContaining("DAO");
+        }
     }
 
     @Nested
