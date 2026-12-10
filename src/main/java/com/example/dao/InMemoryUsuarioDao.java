@@ -1,4 +1,6 @@
-package com.example;
+package com.example.dao;
+
+import com.example.modelo.Usuario;
 
 import java.util.Comparator;
 import java.util.List;
@@ -9,8 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Implementación en memoria de {@link UsuarioDao}.
- * Útil para ejecutar la aplicación sin base de datos y para pruebas de integración ligeras.
+ * Implementacion en memoria de {@link UsuarioDao}.
+ * Util para ejecutar la aplicacion sin base de datos y para pruebas unitarias rapidas.
  */
 public class InMemoryUsuarioDao implements UsuarioDao {
 

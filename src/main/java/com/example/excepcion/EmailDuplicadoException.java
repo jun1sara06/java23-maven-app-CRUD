@@ -1,7 +1,7 @@
-package com.example;
+package com.example.excepcion;
 
 /**
- * Excepción lanzada cuando se intenta registrar o actualizar un correo ya existente.
+ * Excepcion lanzada cuando se intenta registrar o actualizar un correo ya existente.
  */
 public class EmailDuplicadoException extends RuntimeException {
 

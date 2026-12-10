@@ -1,4 +1,4 @@
-package com.example;
+package com.example.modelo;
 
 import java.util.Objects;
 
@@ -10,20 +10,22 @@ public class Usuario {
     private Long id;
     private String nombre;
     private String email;
+    private String password;
     private boolean activo;
 
     public Usuario() {
         this.activo = true;
     }
 
-    public Usuario(String nombre, String email) {
-        this(null, nombre, email, true);
+    public Usuario(String nombre, String email, String password) {
+        this(null, nombre, email, password, true);
     }
 
-    public Usuario(Long id, String nombre, String email, boolean activo) {
+    public Usuario(Long id, String nombre, String email, String password, boolean activo) {
         this.id = id;
         this.nombre = nombre;
         this.email = email;
+        this.password = password;
         this.activo = activo;
     }
 
@@ -35,6 +37,7 @@ public class Usuario {
         this.id = otro.id;
         this.nombre = otro.nombre;
         this.email = otro.email;
+        this.password = otro.password;
         this.activo = otro.activo;
     }
 
@@ -62,6 +65,14 @@ public class Usuario {
         this.email = email;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
     public boolean isActivo() {
         return activo;
     }
@@ -81,12 +92,13 @@ public class Usuario {
         return activo == usuario.activo
                 && Objects.equals(id, usuario.id)
                 && Objects.equals(nombre, usuario.nombre)
-                && Objects.equals(email, usuario.email);
+                && Objects.equals(email, usuario.email)
+                && Objects.equals(password, usuario.password);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, nombre, email, activo);
+        return Objects.hash(id, nombre, email, password, activo);
     }
 
     @Override
