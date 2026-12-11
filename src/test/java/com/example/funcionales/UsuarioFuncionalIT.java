@@ -5,45 +5,55 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.chrome.ChromeOptions;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class UsuarioFuncionalIT {
 
-    private WebDriver driver;
-    private WebDriverWait wait;
+    private static WebDriver driver;
+    private static WebDriverWait wait;
     private static final String URL_APP = "https://mern-crud-mpfr.onrender.com/";
     private static final String NOMBRE_ORIGINAL = "Ana Prueba";
     private static final String NOMBRE_EDITADO = "Ana Prueba Editada";
     private static final String CORREO_PRUEBA = "anaprueba2026@correo.com";
 
-    @BeforeEach
-    public void setUp() {
+    @BeforeAll
+    public static void setUpClass() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--headless=new");
         options.addArguments("--window-size=1920,1080");
 
         driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-        wait = new WebDriverWait(driver, Duration.ofSeconds(45));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(120));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+
         driver.get(URL_APP);
         wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//div[@id='root']//table")));
     }
 
-    @AfterEach
-    public void tearDown() {
+    @BeforeEach
+    public void cerrarModalesAbiertos() {
+        new Actions(driver).sendKeys(Keys.ESCAPE).perform();
+    }
+
+    @AfterAll
+    public static void tearDownClass() {
         if (driver != null) {
             driver.quit();
         }
@@ -143,7 +153,7 @@ public class UsuarioFuncionalIT {
         botonBorrar.click();
 
         WebElement botonConfirmar = wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("(.//*[normalize-space(text()) and normalize-space(.)='" + NOMBRE_EDITADO + "'])[2]/following::button[1]")));
+                By.xpath("//div[contains(@class,'modal')]//button[normalize-space(text())='Yes']")));
         botonConfirmar.click();
 
         wait.until(ExpectedConditions.invisibilityOfElementLocated(
