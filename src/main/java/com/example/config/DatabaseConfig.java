@@ -5,11 +5,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Objects;
 
-/**
- * Configuracion de conexion JDBC para MySQL.
- * Permite sobreescribir mediante propiedades JVM (-Ddb.url, -Ddb.user, -Ddb.password)
- * o variables de entorno (DB_URL, DB_USER, DB_PASSWORD).
- */
 public record DatabaseConfig(String url, String user, String password) {
 
     public DatabaseConfig {

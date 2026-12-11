@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dataset>
     <usuarios id="1" nombre="Ana Lopez" email="ana@example.com" password="clave123" activo="1"/>
-    <usuarios id="2" nombre="Luis Perez" email="luis@example.com" password="clave456" activo="0"/>
+    <usuarios id="2" nombre="Luis Perez" email="luis@example.com" password="clave456" activo="1"/>
 </dataset>
